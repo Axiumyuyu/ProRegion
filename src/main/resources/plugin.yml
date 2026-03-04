@@ -1,0 +1,8 @@
+name: ProRegion
+version: '1.0.0'
+main: xyz.axiumyu.proRegion.ProRegion
+api-version: '1.21'
+depend:
+  - WorldEdit
+libraries:
+  - 'org.jetbrains.kotlin:kotlin-stdlib:2.3.0'
