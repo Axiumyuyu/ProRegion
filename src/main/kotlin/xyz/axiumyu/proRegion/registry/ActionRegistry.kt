@@ -84,7 +84,7 @@ object ActionRegistry {
 
 object ActionRegistry {
 
-
+    @JvmField
     val SCHEMAS: Map<MetaAction, SchemaDefinition> = mapOf(
 
         // 破坏/放置方块:<方块类型>,[手持物品], <放置/破坏>, [来源], [原因]
@@ -98,6 +98,7 @@ object ActionRegistry {
             )
         ),
 
+        // 伤害:[伤害来源], <伤害对象>, [伤害原因]
         MetaAction.DAMAGE to SchemaDefinition(
             required = mapOf(TARGET_KEY to EntityResolver),
             // DAMAGE 的 cause 绑定了 Bukkit 原生的 DamageCause 枚举！
@@ -108,35 +109,40 @@ object ActionRegistry {
             )
         ),
 
+        // 移动/传送: [原因], [手持物品], [移动的对象(仅实体,若设置玩家移动则使用scope)], <状态(走出去/领地内移动/走进领地)>
         MetaAction.MOVE to SchemaDefinition(
-            required = mapOf(TARGET_KEY to EntityResolver),
+            required = mapOf(STATE_KEY to EnumResolver(MoveState::class.java)),
             // MOVE 的 cause 绑定了 Bukkit 原生的 TeleportCause 枚举！
             optional = mapOf(
+                TARGET_KEY to EntityResolver,
                 CAUSE_KEY to EnumResolver(PlayerTeleportEvent.TeleportCause::class.java),
-                ITEM_KEY to MaterialResolver,
-                STATE_KEY to EnumResolver(MoveState::class.java)
+                ITEM_KEY to MaterialResolver
             )
 
         ),
 
+        // 实体: <实体类型>, <原因>, [生成/消失原因]
         MetaAction.ENTITY to SchemaDefinition(
             required = mapOf(TARGET_KEY to EntityResolver, STATE_KEY to EnumResolver(EntityState::class.java)),
             optional = mapOf(CAUSE_KEY to EntityResolver)
         ),
 
+        // 物品: <丢出/捡起>, <物品类型>, [来源],
         MetaAction.ITEM to SchemaDefinition(
             required = mapOf(STATE_KEY to EnumResolver(ItemActionState::class.java), ITEM_KEY to MaterialResolver),
-            optional = mapOf(SOURCE_KEY to MaterialResolver, STATE_KEY to EnumResolver(BreakPlaceState::class.java))
+            optional = mapOf(SOURCE_KEY to EntityResolver)
         ),
 
+        // 右键交互: [目标方块], [目标实体], [手持物品], <交互方式>
         MetaAction.INTERACT to SchemaDefinition(
             required = mapOf(STATE_KEY to EnumResolver(InteractState::class.java)),
             optional = mapOf(TARGET_KEY to EntityResolver, ITEM_KEY to MaterialResolver, BLOCK_KEY to MaterialResolver)
         ),
 
+        // 容器: <来源方块> <目标方块> [物品类型] [状态(进入/离开)]
         MetaAction.CONTAINER to SchemaDefinition(
-            required = mapOf(STATE_KEY to EnumResolver(ItemActionState::class.java)),
-            optional = mapOf(ITEM_KEY to MaterialResolver)
+            required = mapOf(SOURCE_KEY to MaterialResolver, TARGET_KEY to MaterialResolver),
+            optional = mapOf(ITEM_KEY to MaterialResolver, STATE_KEY to EnumResolver(ItemActionState::class.java))
         )
     )
 }

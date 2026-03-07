@@ -10,7 +10,7 @@ class ProRegion : JavaPlugin() {
     }
 
     override fun onEnable() {
-        // Plugin startup logic
+//        lifecycleManager.registerEventHandler(LifecycleEvents.COMMANDS) { ManCommand.register(it) }
     }
 
     override fun onDisable() {

@@ -6,7 +6,7 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.entity.EntityDamageByEntityEvent
-import xyz.axiumyu.proRegion.ClaimManager
+import xyz.axiumyu.proRegion.region.RegionManager
 import xyz.axiumyu.proRegion.ProRegion.Companion.mm
 import xyz.axiumyu.proRegion.registry.ActionRegistry
 import xyz.axiumyu.proRegion.registry.constant.MetaAction
@@ -16,7 +16,7 @@ object OnEntityDamage: Listener {
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     fun onEntityDamage(event: EntityDamageByEntityEvent) {
         val target = event.entity
-        val claim = ClaimManager.getClaimAt(target.location) ?: return
+        val claim = RegionManager.getRegionAt(target.location) ?: return
 
         // 【陷阱排雷】如果是弓箭或三叉戟击中，damager 是 Arrow，我们需要回溯到射出箭的 Shooter
         var actualDamager = event.damager

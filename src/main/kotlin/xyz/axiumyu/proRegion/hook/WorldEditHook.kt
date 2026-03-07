@@ -13,7 +13,7 @@ object WorldEditHook {
      * 获取玩家当前的 WE 选区，并直接转化为原生的 BoundingBox。
      * 巧妙利用 Kotlin 的 Result 封装，避免抛出恶心的异常污染主逻辑。
      */
-    fun getPlayerSelection(player: Player): Result<BoundingBox> {
+    fun getSelection(player: Player): Result<BoundingBox> {
         return try {
             // 1. 将 Bukkit Player 适配为 WE 的 LocalPlayer
             val wePlayer = BukkitAdapter.adapt(player)

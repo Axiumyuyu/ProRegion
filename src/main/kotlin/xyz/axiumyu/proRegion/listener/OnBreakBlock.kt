@@ -4,7 +4,7 @@ import org.bukkit.event.EventHandler
 import org.bukkit.event.EventPriority
 import org.bukkit.event.Listener
 import org.bukkit.event.block.BlockBreakEvent
-import xyz.axiumyu.proRegion.ClaimManager
+import xyz.axiumyu.proRegion.region.RegionManager
 import xyz.axiumyu.proRegion.ProRegion.Companion.mm
 import xyz.axiumyu.proRegion.registry.ActionRegistry
 import xyz.axiumyu.proRegion.registry.constant.MetaAction
@@ -17,7 +17,7 @@ object OnBreakBlock : Listener {
         val player = event.player
 
         // 1. O(1) 命中领地缓存
-        val claim = ClaimManager.getClaimAt(block.location) ?: return
+        val claim = RegionManager.getRegionAt(block.location) ?: return
 
         // 2. 提取上下文 (Context Extraction)
         val context = mapOf(
